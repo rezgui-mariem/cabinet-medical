@@ -5,22 +5,16 @@ from django.core.validators import FileExtensionValidator
 from django.utils import timezone
 
 
-# ==========================
-# Modèle Appointment
-# ==========================
 class Appointment(models.Model):
 
-    # Les différents statuts
     class Status(models.TextChoices):
 
         PENDING = 'PENDING', 'En attente'
         CONFIRMED = 'CONFIRMED', 'Confirmé'
         CANCELLED = 'CANCELLED', 'Annulé'
 
-    # Motif du rendez-vous
     reason = models.TextField()
 
-    # Ordonnance PDF facultative
     prescription = models.FileField(
         upload_to='prescriptions/',
         blank=True,
@@ -31,22 +25,18 @@ class Appointment(models.Model):
         ]
     )
 
-    # Statut du rendez-vous
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
         default=Status.PENDING
     )
 
-    # Durée en minutes
     duration_minutes = models.PositiveIntegerField(
         default=30
     )
 
-    # Date et heure du rendez-vous
     appointment_date = models.DateTimeField()
 
-    # Dates automatiques
     created_at = models.DateTimeField(
         auto_now_add=True
     )
@@ -55,30 +45,25 @@ class Appointment(models.Model):
         auto_now=True
     )
 
-    # Relation avec Doctor
     doctor = models.ForeignKey(
         'AccountApp.Doctor',
         on_delete=models.CASCADE,
         related_name='appointments'
     )
 
-    # Relation avec Patient
     patient = models.ForeignKey(
         'AccountApp.Patient',
         on_delete=models.CASCADE,
         related_name='appointments'
     )
 
-    # ==========================
-    # Validation de la date
-    # ==========================
+
     def clean(self):
 
         super().clean()
 
         if self.appointment_date:
 
-            # Création d'un nouveau rendez-vous
             date_changed = self._state.adding
 
             # Modification d'un rendez-vous existant
@@ -100,13 +85,9 @@ class Appointment(models.Model):
                     "La date du rendez-vous doit être dans le futur."
                 })
 
-    # ==========================
-    # Configuration du modèle
-    # ==========================
+
     class Meta:
 
-        # Un médecin ne peut pas avoir
-        # deux rendez-vous à la même date
         constraints = [
             models.UniqueConstraint(
                 fields=['doctor', 'appointment_date'],
@@ -114,7 +95,6 @@ class Appointment(models.Model):
             )
         ]
 
-        # Trier les rendez-vous par date
         ordering = ['appointment_date']
 
         verbose_name = "Appointment"
