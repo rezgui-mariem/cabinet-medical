@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environnements virtuels Python
+.venv/
+venv/
+env/
+**/env/
+**/venv/
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Base de données locale
+*.sqlite3
+*.db
+
+# Variables d'environnement
+.env
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
